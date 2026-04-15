@@ -1,0 +1,27 @@
+# Compiled class files
+target/
+
+# Maven downloaded dependencies
+apache-maven-3.9.9/
+
+# SQLite database (generated at runtime)
+chatapp.db
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven wrapper
+.mvn/
+
+# Logs
+*.log

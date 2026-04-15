@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.chatapp.client.ChatController" styleClass="main-container">
+
+    <!-- Login/Registration View -->
+    <VBox fx:id="loginPane" alignment="CENTER" spacing="15" maxWidth="350" styleClass="glass-panel">
+        <Label text="Pulse" styleClass="title-label"/>
+        <Label text="Secure Communication" styleClass="subtitle-label"/>
+        
+        <VBox spacing="5">
+            <Label text="Username" styleClass="input-label"/>
+            <TextField fx:id="usernameField" promptText="Enter username..."/>
+        </VBox>
+        
+        <VBox spacing="5">
+            <Label text="Password" styleClass="input-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password..."/>
+        </VBox>
+
+        <Label fx:id="loginErrorLabel" textFill="#e11d48"/>
+        
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Login" onAction="#handleLogin" styleClass="primary-btn"/>
+            <Button text="Register" onAction="#handleRegister" styleClass="secondary-btn"/>
+        </HBox>
+    </VBox>
+
+    <!-- Main Chat View -->
+    <HBox fx:id="chatPane" spacing="0" visible="false" managed="false" styleClass="chat-root">
+        
+        <!-- Sidebar -->
+        <VBox prefWidth="250" styleClass="sidebar">
+            <HBox styleClass="sidebar-header" alignment="CENTER_LEFT">
+                <Label text="Pulse" styleClass="sidebar-title"/>
+            </HBox>
+            <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="sidebar-content">
+                <Label fx:id="currentUserLabel" styleClass="current-user-lbl" text="Logged in as: User"/>
+                <Label text="Online Users" styleClass="section-title"/>
+                <ListView fx:id="onlineUsersList" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </VBox>
+
+        <!-- Chat Area -->
+        <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" styleClass="chat-area">
+            
+            <HBox styleClass="chat-header" alignment="CENTER_LEFT">
+                <Label text="# general" styleClass="chat-header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="typingIndicator" text="User is typing..." visible="false" styleClass="typing-indicator"/>
+            </HBox>
+
+            <!-- Message List -->
+            <ScrollPane fx:id="scrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="message-scroll-pane">
+                <VBox fx:id="messageContainer" spacing="15" styleClass="message-container">
+                    <!-- Messages will be injected here -->
+                </VBox>
+            </ScrollPane>
+
+            <!-- Input Area -->
+            <HBox styleClass="input-area" spacing="10" alignment="CENTER">
+                <TextField fx:id="messageField" promptText="Type a message..." HBox.hgrow="ALWAYS" onAction="#handleSend"/>
+                <Button text="Send" styleClass="send-btn" onAction="#handleSend"/>
+            </HBox>
+            
+        </VBox>
+
+    </HBox>
+</StackPane>
